@@ -1,0 +1,87 @@
+#################################
+# Java (Maven / Gradle / IDE)
+#################################
+*.class
+*.jar
+*.war
+*.ear
+
+target/
+build/
+out/
+
+.gradle/
+.mvn/
+!gradle-wrapper.jar
+
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# logs
+*.log
+
+#################################
+# STM32 (CubeIDE / HAL / Make)
+#################################
+.vim/
+Debug/
+Release/
+CM7/
+CM4/
+
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.d
+*.su
+
+*.axf
+
+Drivers/STM32*/**/*.o
+
+# CubeMX generated
+*.launch
+
+#################################
+# ESP32 (ESP-IDF / PlatformIO)
+#################################
+build/
+sdkconfig
+sdkconfig.old
+
+# ESP-IDF build outputs
+*.elf
+*.bin
+*.map
+
+# PlatformIO
+.pio/
+.piolibdeps/
+
+#################################
+# C / General
+#################################
+*.o
+*.obj
+*.a
+*.so
+*.d
+
+# precompiled headers
+*.gch
+
+#################################
+# OS / Editor
+#################################
+.DS_Store
+Thumbs.db
+
+# backups
+*~
+*.swp
+*.bak

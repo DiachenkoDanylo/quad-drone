@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Quad Drone Control</title>
+  <link href="styles.css" rel="stylesheet">
+  <!-- NippleJS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/nipplejs/0.10.1/nipplejs.min.js"></script>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Quad Drone</div>
+    <div class="status-row">
+      <span><span class="dot" id="conn-dot"></span></span>
+      <span id="conn-label">NO SIGNAL</span>
+      <span>&#x7c;</span>
+      <span id="fps-label">-- FPS</span>
+    </div>
+  </header>
+
+  <!-- VIDEO FEED -->
+  <div class="feed-wrapper">
+    <div class="feed-frame">
+      <div class="ahi-wrap">
+        <div class="ahi-row">
+          <div class="ahi-card">
+            <div class="ahi-label">Attitude (roll / pitch)</div>
+            <canvas id="ahi" width="200" height="200"></canvas>
+          </div>
+          <div class="ahi-card">
+            <div class="ahi-label">Throttle</div>
+            <canvas id="thr" width="48" height="160"></canvas>
+          </div>
+        </div>
+      </div>
+  </div>
+    </div>
+  </div>
+  <!-- CONTROLS -->
+  <div class="controls">
+
+    <!-- LEFT joystick: MOVE -->
+    <div style="position:relative; display:flex; justify-content:center;">
+      <div class="joystick-zone" id="zone-left"></div>
+      <div class="joystick-label" style="position:absolute; bottom:-4px; left:0; right:0; text-align:center; font-size:9px; letter-spacing:.2em; color:var(--muted);">MOVE</div>
+    </div>
+
+    <!-- CENTER panel -->
+    <div class="center-panel">
+      <button class="e-stop" id="e-arm-btn" ontouchstart="" aria-label="Emergency Stop">ARM</button>
+      <button class="e-stop" id="e-calib-btn" ontouchstart="" aria-label="Emergency Stop">CALIB</button>
+      <button class="e-stop" id="e-stop-btn" ontouchstart="" aria-label="Emergency Stop">STOP</button>
+      <div class="value-display">
+        LX <span id="lx">+0.00</span> RX <span id="rx">+0.00</span><br>
+        LY <span id="ly">+0.00</span> RY <span id="ry">+0.00</span>
+      </div>
+    </div>
+
+    <!-- RIGHT joystick: CAMERA -->
+    <div style="position:relative; display:flex; justify-content:center;">
+      <div class="joystick-zone" id="zone-right"></div>
+      <div class="joystick-label" style="position:absolute; bottom:-4px; left:0; right:0; text-align:center; font-size:9px; letter-spacing:.2em; color:var(--muted);">CAM</div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+/* ── NippleJS setup ────────────────────────────────────────── */
+state = { lx: 0, rx: 0, ly: 0, ry: 0, stopped: false, 
+    cmd: 0,
+    calibrated : false,
+    armed : false,
+    calibrateSend : false,
+    armSend : false
+};
+
+function resolveCmd(){
+    if(state.stopped){
+        return 3;
+    }
+    if(state.calibrated && !state.calibrateSend){
+        state.calibrateSend = !state.calibrateSend; 
+        return 4; 
+    }
+    if(state.armed && !state.armSend){
+        state.armSend = !state.armSend;
+        return 2;
+    }
+    if(state.armSend && !state.armed){
+        state.armSend = !state.armSend;
+        return 0;
+    }
+    if(state.armSend && state.calibrateSend){
+        return 1;
+    }
+    return 0;
+}
+
+const ws = new WebSocket(`ws://${location.hostname}:8080/ws`);
+
+function fmt(v) { return (v >= 0 ? '+' : '') + v.toFixed(2); }
+
+function updateDisplay() {
+  document.getElementById('lx').textContent = fmt(state.lx);
+  document.getElementById('rx').textContent = fmt(state.rx);
+  document.getElementById('ly').textContent = fmt(state.ly);
+  document.getElementById('ry').textContent = fmt(state.ry);
+}
+
+const commonOpts = {
+  mode: 'static',
+  restOpacity: 1,
+  color: '#f5a623',
+  size: 120,
+  threshold: 0.1,
+};
+
+const MAX = 50;
+const DEADZONE = 0.05;
+/* ── helper ───────────────────────────── */
+
+function applyCurve(v) {
+  // легкий expo (можеш прибрати якщо хочеш linear)
+  if(Math.abs(v) < DEADZONE) return 0;
+  return Math.sign(v) * Math.pow(Math.abs(v), 1.1);
+}
+
+/* ── LEFT joystick (X movement) ───────── */
+
+const leftMgr = nipplejs.create({
+  ...commonOpts,
+  zone: document.getElementById('zone-left'),
+  position: { left: '50%', top: '50%' },
+  lockY:  true
+});
+
+leftMgr.on('move', (_, data) => {
+  if (state.stopped) return;
+  if (!data.vector) return;
+
+  const x = applyCurve(data.vector.x);
+  const y = applyCurve(data.vector.y);
+
+  state.lx = Math.round(x * MAX);
+  state.ly = Math.round(y * MAX);
+
+  updateDisplay();
+});
+
+leftMgr.on('end', () => {
+  //state.lx = 0;
+  //state.ly = 0;
+  updateDisplay();
+});
+
+
+/* ── RIGHT joystick (Y throttle) ──────── */
+
+const rightMgr = nipplejs.create({
+  ...commonOpts,
+  zone: document.getElementById('zone-right'),
+  position: { left: '50%', top: '50%' }
+});
+
+rightMgr.on('move', (_, data) => {
+  if (state.stopped) return;
+  if (!data.vector) return;
+
+  const x = applyCurve(data.vector.x);
+  const y = applyCurve(data.vector.y);
+
+  state.rx = Math.round(x * MAX);
+  state.ry = Math.round(y * MAX);
+
+  updateDisplay();
+});
+
+rightMgr.on('end', () => {
+  state.rx = 0;
+  state.ry = 0;
+  updateDisplay();
+});
+/* ── E-STOP ────────────────────────────────────────────────── */
+const eStopBtn = document.getElementById('e-stop-btn');
+const eArmBtn = document.getElementById('e-arm-btn');
+const eCalibBtn = document.getElementById('e-calib-btn');
+
+function triggerStop() {
+  state.stopped = !state.stopped;
+  state.lx = state.rx = state.ry = 0;
+  updateDisplay();
+  eStopBtn.classList.toggle('pressed', state.stopped);
+  eStopBtn.textContent = state.stopped ? 'RES' : 'STOP';
+  onAxisChange();
+}
+
+function triggerArm() {
+  state.lx = state.rx = state.ry = 0;
+  state.armed = !state.armed;
+  updateDisplay();
+  eArmBtn.classList.toggle('pressed', state.armed);
+  eArmBtn.textContent = state.armed ? 'ARM' : 'DISARM';
+  onAxisChange();
+}
+
+function triggerCalibrate() {
+  state.lx = state.rx = state.ry = 0;
+  state.calibrated = !state.calibrated;
+  updateDisplay();
+  eCalibBtn.classList.toggle('pressed', state.calibrated);
+  eCalibBtn.textContent = state.calibrated ? 'CALIB' : 'CALIB';
+  onAxisChange();
+}
+
+eStopBtn.addEventListener('click', triggerStop);
+eCalibBtn.addEventListener('click', triggerCalibrate);
+eArmBtn.addEventListener('click', triggerArm);
+
+setInterval(() => {
+   if (ws.readyState === 1) {
+      onAxisChange(); 
+   }
+} , 100); 
+ /* 10Hz */
+ /* 1000/ val = HZ ( 16ms == 60Hz 50ms = 20Hz ) */
+
+/* ── Axis callback — wire your WebSocket / REST here ───────── */
+function onAxisChange() {
+  const cmd = resolveCmd();
+  ws.send(state.lx + "," + state.ly + "," + state.rx + "," + state.ry + "," + cmd);
+  console.log('[quad]', state.lx + " " + state.ly + " " + state.rx + " " + state.ry + " " + cmd); 
+} 
+
+function assignStream(urlOrTrack) {
+  const vid = document.getElementById('stream');
+  const ph  = document.getElementById('video-placeholder');
+  if (typeof urlOrTrack === 'string') {
+    vid.src = urlOrTrack;
+  } else {
+    const ms = new MediaStream([urlOrTrack]);
+    vid.srcObject = ms;
+  }
+  vid.style.display = 'block';
+  ph.style.display  = 'none';
+  document.getElementById('conn-dot').classList.add('live');
+  document.getElementById('conn-label').textContent = 'LIVE';
+}
+console.log(document.getElementById('zone-right'));
+/* Expose globally so integrators can call from console / parent frame */
+window.roverCtrl = { assignStream, state };
+
+/* ── Prevent iOS Safari from scrolling/bouncing ────────────── */
+document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+</script>
+<script src="app.js"></script>
+</body>
+</html>

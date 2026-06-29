@@ -1,0 +1,317 @@
+/*.wrapper {
+    background-color: gainsboro;
+}
+
+body {
+    background-color: hsla(50, 33%, 25%, 0.35);
+    margin: 0;
+    overflow: hidden;
+    touch-action: none;
+}
+#joy, #joy2 {
+    touch-action: none;
+}
+#joy, #joy2 {
+    width: 250px;
+    height: 250px;
+    position: absolute;
+}
+*/
+:root {
+  --bg:        #0c0b09;
+  --surface:   #131210;
+  --panel:     #1a1814;
+  --border:    #2a2620;
+  --amber:     #f5a623;
+  --amber-dim: #b37518;
+  --amber-glow:#f5a62344;
+  --red:       #e05a3a;
+  --text:      #e8dfc8;
+  --muted:     #5a5040;
+  --font-mono: 'Courier New', Courier, monospace;
+}
+
+/* ── reset ────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  /* prevent iOS Safari pull-to-refresh + tap highlight */
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ── layout ───────────────────────────────────────────── */
+.shell {
+  display: grid;
+  /*height: 100dvh;           /* dvh = dynamic viewport height, respects iOS toolbar */
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header"
+    "feed"
+    "controls";
+  gap: 0;
+}
+
+/* ── header ───────────────────────────────────────────── */
+header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.logo {
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  color: var(--amber);
+  text-transform: uppercase;
+}
+
+.status-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 6px var(--red);
+  animation: blink 1.6s ease-in-out infinite;
+}
+.dot.live { background: #4caf50; box-shadow: 0 0 6px #4caf50; }
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+
+/* ── video feed ───────────────────────────────────────── */
+.feed-wrapper {
+  grid-area: feed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  padding: 10px 12px;
+}
+
+.feed-frame {
+  position: relative;
+  /* 4:3 at 480p max, scale down on small screens */
+  width:(80vh);
+  aspect-ratio: 4 / 3;
+  background: #000;
+  border: 1px solid var(--border);
+  box-shadow:
+    0 0 0 1px #000,
+    inset 0 0 60px #00000099;
+  overflow: hidden;
+}
+
+/* corner brackets */
+.feed-frame::before,
+.feed-frame::after {
+  content: '';
+  position: absolute;
+  width: 18px; height: 18px;
+  border-color: var(--amber);
+  border-style: solid;
+  z-index: 5;
+}
+.feed-frame::before { top: 8px; left: 8px;  border-width: 2px 0 0 2px; }
+.feed-frame::after  { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+.feed-frame img,
+.feed-frame video {
+    width: 100%;
+    height: 100%;
+    min-height: 50vh;
+    object-fit: cover;
+}
+.feed-frame video,
+.feed-frame .placeholder {
+  min-height: 75vh;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  background: radial-gradient(ellipse at center, #1a1510 0%, #000 100%);
+}
+
+.placeholder svg { opacity: 0.25; }
+
+/* scanline overlay */
+.feed-frame .scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0,0,0,0.18) 2px,
+    rgba(0,0,0,0.18) 4px
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* telemetry overlay */
+.telemetry {
+  position: absolute;
+  top: 12px; left: 12px;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: var(--amber-dim);
+  line-height: 1.8;
+  z-index: 6;
+  text-shadow: 0 0 8px var(--amber);
+}
+
+.telemetry .val { color: var(--amber); }
+
+/* crosshair */
+.crosshair {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.crosshair::before,
+.crosshair::after {
+  content: '';
+  position: absolute;
+  background: var(--amber-glow);
+} 
+.crosshair::before { width: 1px; height: 30%; top: 35%; left: 50%; } 
+.crosshair::after { height: 1px; width: 30%; left: 35%; top: 50%; }
+
+.ahi-wrap { display:flex; flex-direction:column; align-items:center; gap:16px; padding:1rem 0; }
+.ahi-row { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; justify-content:center; }
+.ahi-card { background:var(--surface-1); border:0.5px solid var(--border); border-radius:12px; padding:12px 16px; display:flex; flex-direction:column; align-items:center; gap:8px; }
+.ahi-label { font-size:11px; letter-spacing:.15em; color:var(--text-muted); text-transform:uppercase; }
+.ctrl-row { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+.ctrl-group { display:flex; flex-direction:column; gap:4px; align-items:center; }
+.ctrl-group label { font-size:11px; color:var(--text-muted); }
+input[type=range] { width:120px; }
+.val-out { font-size:13px; font-family:var(--font-mono); color:var(--text-primary); min-width:44px; text-align:center; }
+
+/* ── controls bar ─────────────────────────────────────── */
+.controls {
+  grid-area: controls;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px max(10px, env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+/* ── joystick zones ───────────────────────────────────── */
+.joystick-zone {
+  position: relative;
+  width: 150px; height: 150px;
+  margin: 0 auto;
+}
+
+/* rings behind nipple */
+.joystick-zone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  box-shadow: inset 0 0 20px #00000066;
+}
+
+.joystick-label {
+  position: absolute;
+  bottom: -20px;
+  width: 100%;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ── center panel ─────────────────────────────────────── */
+.center-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.e-stop {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  background: transparent;
+  color: var(--red);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+  text-transform: uppercase;
+  box-shadow: 0 0 10px #e05a3a33;
+  touch-action: manipulation;
+}
+.e-stop:active, .e-stop.pressed {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 0 20px var(--red);
+}
+
+.value-display {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.9;
+}
+.value-display span { color: var(--amber); }
+
+/* ── PC: wider layout ─────────────────────────────────── */
+@media (min-width: 768px) {
+  .joystick-zone { width: 180px; height: 180px; }
+  .controls { padding: 16px 32px; gap: 20px; }
+  .e-stop { width: 60px; height: 60px; font-size: 9px; }
+}
+
+/* ── very short screens (landscape phone) ─────────────── */
+@media (max-height: 500px) {
+  .feed-wrapper { padding: 4px 8px; }
+  .joystick-zone { width: 110px; height: 110px; }
+  .controls { padding: 6px 12px; }
+  .telemetry { font-size: 8px; }
+}

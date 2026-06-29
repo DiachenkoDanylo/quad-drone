@@ -1,0 +1,1746 @@
+Executing action: monitor
+Running idf_monitor in directory /home/diachenkod/UAV/projects/ground-drone/esp32d-drone-controller
+Executing "/home/diachenkod/.espressif/python_env/idf6.1_py3.14_env/bin/python /home/diachenkod/esp/esp-idf/tools/idf_monitor.py -p /dev/ttyUSB0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/diachenkod/UAV/projects/ground-drone/esp32d-drone-controller/build/esp32d-drone-controller.elf /home/diachenkod/UAV/projects/ground-drone/esp32d-drone-controller/build/bootloader/bootloader.elf -m '/home/diachenkod/.espressif/python_env/idf6.1_py3.14_env/bin/python' '/home/diachenkod/esp/esp-idf/tools/idf.py' '-p' '/dev/ttyUSB0'"...
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (28) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (423) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (489) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m
+[0;32mI (359) esp_image: segment 3: paddr=000c7cf4 vaddr=3ffb0750 size=03db4h ( 15796) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000cbab0 vaddr=40080000 size=151e8h ( 86504) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=000e0ca0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (412) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (412) boot: Disabling RNG early entropy source...[0m
+[0;32mI (422) cpu_start: Multicore app[0m
+[0;32mI (431) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (431) cpu_start: Pro cpu start user code[0m
+[0;32mI (431) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (433) app_init: Application information:[0m
+[0;32mI (437) app_init: Project name:     esp32d-drone-controller[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Apr 26 2026 02:31:36[0m
+[0;32mI (450) app_init: ELF file SHA256:  d8a029b0a...[0m
+[0;32mI (455) app_init: ESP-IDF:          v6.1-dev-4182-g47faecc3e4[0m
+[0;32mI (460) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (464) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (468) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (472) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (478) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (483) heap_init: At 3FFB8CE0 len 00027320 (156 KiB): DRAM[0m
+[0;32mI (488) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (494) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (499) heap_init: At 400951E8 len 0000AE18 (43 KiB): IRAM[0m
+[0;32mI (506) spi_flash: detected chip: generic[0m
+[0;32mI (508) spi_flash: flash io: dio[0m
+[0;33mW (511) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (525) main_task: Started on CPU0[0m
+[0;32mI (535) main_task: Calling app_main()[0m
+[0;32mI (535) MAIN: BOOT[0m
+[0;33mW (535) wifi:wifi osi_nvs_open fail ret=4353[0m
+
+[0;33mW (535) wifi_init: Failed to unregister Rx callbacks[0m
+[1;31mE (535) wifi_init: Failed to deinit Wi-Fi driver (0x3001)[0m
+[1;31mE (545) wifi_init: Failed to deinit Wi-Fi (0x3001)[0m
+ESP_ERROR_CHECK failed: esp_err_t 0x1101 (ESP_ERR_NVS_NOT_INITIALIZED) at 0x400dab06
+file: "./main/wifi.c" line 80
+func: wifi_init
+expression: esp_wifi_init(&cfg)
+
+abort() was called at PC 0x40089a3f on core 0
+
+
+Backtrace: 0x40089ae5:0x3ffbad40 0x40089aad:0x3ffbad60 0x40089731:0x3ffbad80 0x40089a3f:0x3ffbadf0 0x400dab06:0x3ffbae20 0x400da91d:0x3ffbaf90 0x400d5bce:0x3ffbafc0 0x40163d3e:0x3ffbaff0
+
+
+
+
+ELF file SHA256: d8a029b0a
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3988
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.1-dev-4182-g47faecc3e4 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Apr 25 2026 20:13:32[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (70) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (80) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f8a0h (129184) map[0m
+[0;32mI (134) esp_image: segment 1: paddr=0002f8c8 vaddr=3ffb0000 size=00750h (  1872) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=97ccch (621772) map[0m

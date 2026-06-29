@@ -237,5 +237,7 @@ This project is developed as a learning platform to improve my embedded engineer
 <img src="files/drone3.jpg">
 <img src="files/web_ui1.jpg">
 <img src="files/web_ui2.jpg">
+<img src="files/3ds.png">
+<img src="files/coral.png">
 <img src="files/server-record.png">
 ---
